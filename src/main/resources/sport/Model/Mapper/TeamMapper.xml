@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org/DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="sport.Model.Mapper.TeamMapper">
+
+    <select id="selectAll" resultType="sport.Model.POJO.Team">
+        SELECT * FROM groupscore
+    </select>
+
+    <insert id="AddTeam" useGeneratedKeys="true" keyProperty="teamId">
+        INSERT INTO groupscore
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            TeamName
+        </trim>
+        VALUES
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            #{teamName},
+        </trim>
+    </insert>
+
+    <delete id="DeleteTeam">
+        DELETE FROM groupscore WHERE TeamID = #{teamId}
+    </delete>
+
+    <update id="ResetTeamId">
+        UPDATE groupscore a
+        JOIN (
+        SELECT TeamId, ROW_NUMBER() OVER (ORDER BY TeamId) AS newId
+        FROM groupscore
+        ) b ON a.TeamId = b.TeamId
+        SET a.TeamId = b.newId
+    </update>
+
+    <update id="UpdateAutoIncrementTeam">
+        ALTER TABLE groupscore AUTO_INCREMENT = 1
+    </update>
+
+</mapper>

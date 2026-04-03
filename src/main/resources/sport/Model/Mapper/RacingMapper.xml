@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org/DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="sport.Model.Mapper.RacingMapper">
+
+    <select id="selectRankByEventName" resultType="java.util.Map">
+        SELECT
+        r.RecordId AS id,
+        RANK() OVER(PARTITION BY r.EventID ORDER BY r.Score DESC) AS eventRank,
+        ath.AthleteName AS athleteName,
+        r.Score AS score
+        FROM RacingResults r
+        JOIN Athletes ath ON r.AthleteID = ath.AthleteId
+        JOIN SportsEvent e ON r.EventID = e.EventId
+
+        <where>
+            <if test="eventName != null and eventName != ''">
+                e.EventName = #{eventName}
+            </if>
+        </where>
+
+        ORDER BY eventRank
+    </select>
+
+
+    <insert id="AddRacing" useGeneratedKeys="true" keyProperty="recordID">
+        INSERT INTO racingresults
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="athleteID != null and athleteID != ''">AthleteID,</if>
+            <if test="eventID != null and eventID != ''">EventID,</if>
+        </trim>
+        VALUES
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="athleteID != null and athleteID != ''">#{athleteID},</if>
+            <if test="eventID != null and eventID != ''">#{eventID},</if>
+        </trim>
+    </insert>
+
+    <update id="UpdateRacingScore">
+        UPDATE racingresults
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="score != null and score != ''">score = #{score},</if>
+        </trim>
+        WHERE RecordId = #{id}
+    </update>
+
+
+    <delete id="DeleteRacing">
+        DELETE FROM racingresults WHERE RecordId = #{recordId}
+    </delete>
+
+    <update id="ResetRacingId">
+        UPDATE racingresults a
+        JOIN(
+        SELECT RecordId ,ROW_NUMBER() OVER (ORDER BY RecordId) AS newId
+        FROM racingresults
+        )b ON a.RecordId = b.RecordId
+        SET a.RecordId = b.newId
+    </update>
+
+    <update id="UpdateAutoIncrementRacing">
+        ALTER TABLE racingresults AUTO_INCREMENT = 1;
+    </update>
+
+    <select id="getByEventId" resultType="sport.Model.POJO.Racing">
+        SELECT r.RecordId, a.athleteName, r.score
+        FROM RacingResults r
+        JOIN Athletes a ON r.athleteId = a.athleteId
+        WHERE r.eventId = #{eventId}
+        ORDER BY r.score DESC
+    </select>
+</mapper>

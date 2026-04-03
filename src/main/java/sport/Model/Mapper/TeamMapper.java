@@ -1,0 +1,20 @@
+package sport.Model.Mapper;
+
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Options;
+import sport.Model.POJO.Team;
+
+import java.util.List;
+
+@Mapper
+public interface TeamMapper {
+
+    @Options(keyProperty = "TeamId" , useGeneratedKeys = true , keyColumn = "TeamId")
+    void AddTeam(Team team);
+
+    void DeleteTeam(Integer id);
+    void ResetTeamId();
+    void UpdateAutoIncrementTeam();
+
+    List<Team> selectAll();
+}

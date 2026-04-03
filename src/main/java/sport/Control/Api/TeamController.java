@@ -1,0 +1,35 @@
+package sport.Control.Api;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import sport.Control.Servlet.TeamService;
+import sport.Model.POJO.Team;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/Teams")
+public class TeamController {
+    private final TeamService teamService;
+
+    @Autowired
+    public TeamController(TeamService teamService){
+        this.teamService = teamService;
+    }
+
+    @GetMapping("/SearchAllTeam")
+    public List<Team>  SearchAllTeam(){
+        return teamService.SearchAll();
+    }
+
+    @PostMapping("/AddTeam")
+    public void AddTeam(@RequestBody Team team){
+        teamService.AddTeam(team);
+    }
+
+    @PostMapping("/DeleteTeam")
+    public void DeleteTeam(@RequestBody Team team){
+        teamService.DeleteTeam(team.getTeamId());
+    }
+
+}

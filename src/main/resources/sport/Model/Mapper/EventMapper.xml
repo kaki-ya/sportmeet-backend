@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org/DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="sport.Model.Mapper.EventMapper">
+
+    <!--模糊查找事件具体实现-->
+    <select id="SelectEventIndistinct" resultType="sport.Model.POJO.Event">
+        SELECT * FROM sportsevent
+        WHERE EventName LIKE concat('%' , #{name} , '%')
+    </select>
+
+    <!--查找全部事件-->
+    <select id="SelectAll" resultType="sport.Model.POJO.Event">
+        SELECT * FROM sportsevent
+    </select>
+
+    <!--添加事件-->
+    <insert id="addEvent" useGeneratedKeys="true" keyProperty="eventId">
+        INSERT INTO sportsevent
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="eventName != null and eventName != ''">EventName,</if>
+            <if test="eventTime != null and eventTime != ''">EventTime,</if>
+            <if test="eventPlace != null and eventPlace != ''">EventPlace,</if>
+        </trim>
+        VALUES
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="eventName != null and eventName != ''">#{eventName},</if>
+            <if test="eventTime != null and eventTime != ''">#{eventTime},</if>
+            <if test="eventPlace != null and eventPlace != ''">#{eventPlace},</if>
+        </trim>
+    </insert>
+
+    <!--更新事件-->
+    <update id="UpdateEvent">
+        UPDATE sportsevent
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="eventName != null and eventName != ''">EventName = #{eventName},</if>
+            <if test="eventTime != null and eventTime != ''">EventTime = #{eventTime},</if>
+            <if test="eventPlace != null and eventPlace != ''">EventPlace = #{eventPlace},</if>
+        </trim>
+    </update>
+
+    <!--删除事件-->
+    <delete id="DeleteEvent">
+        DELETE FROM sportsevent WHERE EventId = #{eventID}
+    </delete>
+
+    <!--重设id-->
+    <update id="ResetEventId">
+        UPDATE sportsevent a
+        JOIN(
+        SELECT EventId ,ROW_NUMBER() OVER (ORDER BY EventId) AS newId
+        FROM sportsevent
+        )b ON a.EventId = b.EventId
+        SET a.EventId = b.newId
+    </update>
+
+    <!--更新自增主键-->
+    <update id="UpdateAutoIncrementEvent">
+        ALTER TABLE sportsevent AUTO_INCREMENT = 1;
+    </update>
+</mapper>

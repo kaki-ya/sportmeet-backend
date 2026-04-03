@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org/DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="sport.Model.Mapper.AthleteMapper">
+
+    <!--模糊查找运动员具体实现-->
+    <select id="SelectAthleteIndistinct" resultType="sport.Model.POJO.Athlete">
+        SELECT * FROM athletes
+        WHERE AthleteName LIKE concat('%' , #{name} , '%')
+    </select>
+
+    <!--查找全部运动员-->
+    <select id="SelectAll" resultType="sport.Model.POJO.Athlete">
+        SELECT * FROM athletes
+    </select>
+
+    <!-- 动态添加运动员：字段可选填 -->
+    <insert id="AddAthlete" useGeneratedKeys="true" keyProperty="athleteId">
+        INSERT INTO Athletes
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="athleteName != null and athleteName != ''">AthleteName,</if>
+            <if test="athleteGender != null and athleteGender != ''">AthleteGender,</if>
+            <if test="athletePhoto != null and athletePhoto != ''">AthletePhoto,</if>
+            <if test="teamID != null">TeamID,</if>
+        </trim>
+        VALUES
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="athleteName != null and athleteName != ''">#{athleteName},</if>
+            <if test="athleteGender != null and athleteGender != ''">#{athleteGender},</if>
+            <if test="athletePhoto != null and athletePhoto != ''">#{athletePhoto},</if>
+            <if test="teamID != null">#{teamID},</if>
+        </trim>
+    </insert>
+
+    <!-- 更新运动员（已修复：永远不会出现空SET） -->
+    <update id="UpdateAthlete">
+        UPDATE Athletes
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="athleteName != null and athleteName != ''">AthleteName = #{athleteName},</if>
+            <if test="athleteGender != null and athleteGender != ''">AthleteGender = #{athleteGender},</if>
+            <if test="athletePhoto != null and athletePhoto != ''">AthletePhoto = #{athletePhoto},</if>
+            <if test="teamID != null">TeamID = #{teamID},</if>
+        </trim>
+        WHERE AthleteId = #{athleteId}
+    </update>
+
+    <!--删除运动员-->
+    <delete id="DeleteAthlete">
+        DELETE FROM Athletes WHERE AthleteId = #{athleteId}
+    </delete>
+
+    <!--重设主键-->
+    <update id="ResetAthleteId">
+        UPDATE Athletes a
+        JOIN (
+        SELECT AthleteId, ROW_NUMBER() OVER (ORDER BY AthleteId) AS newId
+        FROM Athletes
+        ) b ON a.AthleteId = b.AthleteId
+        SET a.AthleteId = b.newId
+    </update>
+
+    <!--更新自增主键-->
+    <update id="UpdateAutoIncrement">
+        ALTER TABLE Athletes AUTO_INCREMENT = 1
+    </update>
+
+</mapper>

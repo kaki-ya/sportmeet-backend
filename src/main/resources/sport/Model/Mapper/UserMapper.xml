@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org/DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="sport.Model.Mapper.UserMapper">
+
+    <!-- 查询所有用户 -->
+    <select id="selectAllUser" resultType="sport.Model.POJO.User">
+        SELECT * FROM users
+    </select>
+
+    <insert id="addUser" useGeneratedKeys="true" keyProperty="userId">
+        INSERT INTO users
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="username != null and username != ''">Username,</if>
+            <if test="passwd != null and passwd != ''">Passwd,</if>
+            <if test="athleteId != null">AthleteId,</if>
+            <if test="role != null and role != ''">Role,</if>
+        </trim>
+        VALUES
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="username != null and username != ''">#{username},</if>
+            <if test="passwd != null and passwd != ''">#{passwd},</if>
+            <if test="athleteId != null">#{athleteId},</if>
+            <if test="role != null and role != ''">#{role},</if>
+        </trim>
+    </insert>
+
+    <!-- 删除用户 -->
+    <delete id="deleteUser">
+        DELETE FROM users WHERE userId = #{id}
+    </delete>
+
+    <update id="ResetUserId">
+        UPDATE users a
+        JOIN (
+        SELECT UserId, ROW_NUMBER() OVER (ORDER BY UserId) AS newId
+        FROM users
+        ) b ON a.UserId = b.UserId
+        SET a.UserId = b.newId
+    </update>
+
+    <update id="UpdateAutoIncrementUser">
+        ALTER TABLE users AUTO_INCREMENT = 1
+    </update>
+
+    <!-- 更新用户 -->
+    <update id="updateUser">
+        UPDATE users
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="username != null and username != ''">Username = #{username},</if>
+            <if test="passwd != null and passwd != ''">Passwd = #{passwd},</if>
+            <if test="athleteId != null">AthleteId = #{athleteId},</if>
+            <if test="role != null and role != ''">Role = #{role},</if>
+        </trim>
+        WHERE UserId = #{userId}
+    </update>
+
+    <!-- 登录：用户名+密码验证 -->
+    <select id="Login" resultType="boolean">
+        SELECT COUNT(*) > 0
+        FROM users
+        WHERE username = #{username} AND passwd = #{passwd} AND role = #{role}
+    </select>
+
+    <!-- 注册：检查用户名是否存在 -->
+    <select id="Register" resultType="boolean">
+        SELECT COUNT(*) > 0
+        FROM users
+        WHERE username = #{username}
+    </select>
+
+</mapper>
