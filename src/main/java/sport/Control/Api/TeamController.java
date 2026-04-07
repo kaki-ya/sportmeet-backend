@@ -6,6 +6,7 @@ import sport.Control.Servlet.TeamService;
 import sport.Model.POJO.Team;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/Teams")
@@ -30,6 +31,11 @@ public class TeamController {
     @PostMapping("/DeleteTeam")
     public void DeleteTeam(@RequestBody Team team){
         teamService.DeleteTeam(team.getTeamId());
+    }
+
+    @GetMapping("/getRealTimeTeamRank")
+    public List<Map<String, Object>> getRealTimeTeamRank() {
+        return teamService.getRealTimeTeamRank();
     }
 
 }

@@ -5,6 +5,7 @@ import org.apache.ibatis.annotations.Options;
 import sport.Model.POJO.Team;
 
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface TeamMapper {
@@ -17,4 +18,6 @@ public interface TeamMapper {
     void UpdateAutoIncrementTeam();
 
     List<Team> selectAll();
+
+    List<Map<String, Object>> getRealTimeTeamRank();
 }

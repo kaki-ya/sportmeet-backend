@@ -24,16 +24,16 @@
     </select>
 
 
-    <insert id="AddRacing" useGeneratedKeys="true" keyProperty="recordID">
+    <insert id="AddRacing" useGeneratedKeys="true" keyProperty="recordId">
         INSERT INTO racingresults
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="athleteID != null and athleteID != ''">AthleteID,</if>
-            <if test="eventID != null and eventID != ''">EventID,</if>
+            <if test="athleteId != null and athleteId != ''">AthleteID,</if>
+            <if test="eventId != null and eventId != ''">EventID,</if>
         </trim>
         VALUES
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="athleteID != null and athleteID != ''">#{athleteID},</if>
-            <if test="eventID != null and eventID != ''">#{eventID},</if>
+            <if test="athleteId != null and athleteId != ''">#{athleteId},</if>
+            <if test="eventId != null and eventId != ''">#{eventId},</if>
         </trim>
     </insert>
 

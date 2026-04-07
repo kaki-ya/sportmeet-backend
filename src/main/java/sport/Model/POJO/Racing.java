@@ -8,8 +8,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Racing {
-    private Integer recordID;
-    private Integer athleteID;
-    private Integer eventID;
+    private Integer recordId;
+    private Integer athleteId;
+    private Integer eventId;
     private Integer score;
 }

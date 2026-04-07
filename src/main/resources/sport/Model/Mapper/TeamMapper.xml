@@ -36,4 +36,18 @@
         ALTER TABLE groupscore AUTO_INCREMENT = 1
     </update>
 
+    <!-- 实时队伍排名（兼容 String teamScore，不改 POJO） -->
+    <select id="getRealTimeTeamRank" resultType="java.util.Map">
+        SELECT
+        g.TeamID      AS teamId,
+        g.TeamName    AS teamName,
+        CAST(COALESCE(SUM(r.Score), 0) AS CHAR) AS teamScore
+        FROM groupscore g
+        LEFT JOIN Athletes a    ON g.TeamID    = a.TeamId
+        LEFT JOIN RacingResults r ON a.AthleteId = r.AthleteId
+        GROUP BY g.TeamID, g.TeamName
+        ORDER BY teamScore+0 DESC
+    </select>
+
+
 </mapper>

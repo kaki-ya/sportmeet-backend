@@ -6,6 +6,7 @@ import sport.Model.Mapper.TeamMapper;
 import sport.Model.POJO.Team;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class TeamService {
@@ -28,5 +29,10 @@ public class TeamService {
 
     public List<Team> SearchAll(){
         return teamMapper.selectAll();
+    }
+
+    // 实时队伍排名
+    public List<Map<String, Object>> getRealTimeTeamRank() {
+        return teamMapper.getRealTimeTeamRank();
     }
 }
