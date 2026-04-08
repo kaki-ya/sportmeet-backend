@@ -2,6 +2,7 @@ package sport.Model.Mapper;
 
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
+import sport.Model.POJO.Athlete;
 import sport.Model.POJO.Team;
 
 import java.util.List;
@@ -20,4 +21,6 @@ public interface TeamMapper {
     List<Team> selectAll();
 
     List<Map<String, Object>> getRealTimeTeamRank();
+
+    List<Athlete> getAthletesByTeamId(Integer teamId);
 }

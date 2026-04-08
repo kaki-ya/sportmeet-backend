@@ -3,6 +3,7 @@ package sport.Control.Api;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import sport.Control.Servlet.TeamService;
+import sport.Model.POJO.Athlete;
 import sport.Model.POJO.Team;
 
 import java.util.List;
@@ -36,6 +37,11 @@ public class TeamController {
     @GetMapping("/getRealTimeTeamRank")
     public List<Map<String, Object>> getRealTimeTeamRank() {
         return teamService.getRealTimeTeamRank();
+    }
+
+    @GetMapping("/getAthletesByTeamId/{teamId}")
+    public List<Athlete> getAthletesByTeamId(@PathVariable Integer teamId) {
+        return teamService.getAthletesByTeamId(teamId);
     }
 
 }

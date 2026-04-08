@@ -49,5 +49,13 @@
         ORDER BY teamScore+0 DESC
     </select>
 
+    <!-- 根据 teamId 查询该队伍下的所有运动员 多表联查 -->
+    <select id="getAthletesByTeamId" resultType="sport.Model.POJO.Athlete">
+        SELECT a.*
+        FROM Athletes a
+        INNER JOIN groupscore g ON a.teamId = g.teamId
+        WHERE g.teamId = #{teamId}
+    </select>
+
 
 </mapper>

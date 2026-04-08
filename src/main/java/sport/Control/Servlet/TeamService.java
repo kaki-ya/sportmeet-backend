@@ -3,6 +3,7 @@ package sport.Control.Servlet;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import sport.Model.Mapper.TeamMapper;
+import sport.Model.POJO.Athlete;
 import sport.Model.POJO.Team;
 
 import java.util.List;
@@ -34,5 +35,9 @@ public class TeamService {
     // 实时队伍排名
     public List<Map<String, Object>> getRealTimeTeamRank() {
         return teamMapper.getRealTimeTeamRank();
+    }
+
+    public List<Athlete> getAthletesByTeamId(Integer teamId) {
+        return teamMapper.getAthletesByTeamId(teamId);
     }
 }
